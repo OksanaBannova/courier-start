@@ -1,0 +1,1 @@
+window.SITE_CONFIG=Object.freeze({referralUrl:'https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=9984ff528bb04690a080945b5ebd5849&utm_content=blank',metrikaId:null,analyticsConsent:false});
