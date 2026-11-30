@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), norm=s=>s.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
 let cities=[],mode='walk';const money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n);
-document.querySelectorAll('[data-referral]').forEach(a=>{a.href=SITE_CONFIG.referralUrl;a.addEventListener('click',()=>{if(SITE_CONFIG.analyticsConsent&&SITE_CONFIG.metrikaId&&typeof window.ym==='function')window.ym(SITE_CONFIG.metrikaId,'reachGoal','referral_click');});});
+document.querySelectorAll('[data-referral]').forEach(a=>{a.href=SITE_CONFIG.referralUrl;a.addEventListener('click',()=>{if(window.siteAnalyticsAllowed?.()&&SITE_CONFIG.metrikaId&&typeof window.ym==='function')window.ym(SITE_CONFIG.metrikaId,'reachGoal','referral_click');});});
 function update(){ $('hv').textContent=$('hours').value;$('dv').textContent=$('days').value;const city=cities.find(c=>norm(c.city)===norm($('city').value));$('amount').textContent=city?money(city[mode].hour*Number($('hours').value)*Number($('days').value)):'Выбери город';$('daily').textContent=city?money(city[mode].hour*Number($('hours').value))+' за день · справочный расчёт':'Выбери город из предложенного списка';if(cities.length)$('status').textContent=city?'Выбран город: '+city.city:'Начни вводить название и выбери город из списка';}
 function setMode(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));update();}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));document.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{setMode(b.dataset.select);$('income').scrollIntoView();$('city').focus({preventScroll:true});});
